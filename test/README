@@ -1,0 +1,39 @@
+# ESP32-Based Stress and Physiological Arousal Detection System
+
+## Overview
+This project is a prototype biomedical sensing and machine learning system that uses an **ESP32**, a **MAX30102 pulse sensor**, and a **GSR (galvanic skin response) sensor** to detect changes in physiological arousal. The ESP32 collects raw biometric data and streams it to Python, where the signals are logged, processed, converted into features, and classified using a machine learning model.
+
+The system is designed as a **proof-of-concept stress / arousal detection pipeline**, not a medical device. Its main goal is to show how embedded sensing, Python signal analysis, and machine learning can be combined into a wearable-health style project.
+
+---
+
+## Hardware Used
+- ESP32
+- MAX30102 pulse / IR sensor
+- GSR sensor
+- Breadboard and jumper wires
+- USB connection to laptop
+
+---
+
+## Software Used
+- PlatformIO / Arduino C++
+- Python 3
+- `pyserial`
+- `matplotlib`
+- `pandas`
+- `scikit-learn`
+- `joblib`
+
+---
+
+## Project Pipeline
+
+### 1. Embedded Data Collection
+The ESP32 runs firmware in `src/main.cpp` that:
+- reads **GSR**
+- reads **IR data** from the MAX30102
+- prints serial output in CSV format:
+
+```text
+time_ms,gsr,ir
